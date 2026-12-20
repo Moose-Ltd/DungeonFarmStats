@@ -1,0 +1,26 @@
+## Interface: 16001
+## Title: Dungeon Farm Stats
+## Notes: Real gold per hour for your dungeon farms: every run timed, every drop counted, with boss kills, resets and the five instances an hour. Blackrock Depths, Zul'Farrak and Maraudon. /farm
+## Author: Moose
+## Version: 1.0.0
+## X-Curse-Project-ID: 1889898
+## SavedVariablesPerCharacter: DungeonFarmStatsDB
+## IconTexture: Interface\AddOns\DungeonFarmStats\icon.png
+## AddonCompartmentFunc: DungeonFarmStats_Toggle
+#@do-not-package@
+## OptionalDeps: DarkIronLedger
+#@end-do-not-package@
+
+Data.lua
+Dungeons\BlackrockDepths.lua
+Dungeons\ZulFarrak.lua
+Dungeons\Maraudon.lua
+Record.lua
+Stats.lua
+Widgets.lua
+Views.lua
+Window.lua
+Hud.lua
+#@do-not-package@
+Import.lua
+#@end-do-not-package@

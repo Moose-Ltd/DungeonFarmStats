@@ -1,0 +1,40 @@
+local _, ns = ...
+
+ns.AddDungeon({
+    map = 349, name = "Maraudon", short = "Mara", icon = 136345, picture = 608248, banner = { 0.043, 0.400, 0.078, 0.182 }, beta = true,
+    bosses = {
+        { key = "noxxion", name = "Noxxion", short = "Noxxion", enc = 422, npcs = { 13282 }, art = 607728, loot = { 17746, 17744, 17745 } },
+        { key = "razorlash", name = "Razorlash", short = "Razorlash", enc = 423, npcs = { 12258 }, art = 607756,
+          loot = { 17749, 17748, 17750, 17751 } },
+        { key = "gizlock", name = "Tinkerer Gizlock", short = "Gizlock", enc = 427, npcs = { 13601 }, art = 607796,
+          loot = { 17718, 17717, 17719 } },
+        { key = "vyletongue", name = "Lord Vyletongue", short = "Vyletongue", enc = 424, npcs = { 12236 }, art = 607699,
+          loot = { 17755, 17754, 17752, 275864 } },
+        { key = "celebras", name = "Celebras the Cursed", short = "Celebras", enc = 425, npcs = { 12225 }, art = 607562,
+          loot = { 17740, 17739, 17738, 14448 } },
+        { key = "landslide", name = "Landslide", short = "Landslide", enc = 426, npcs = { 12203 }, art = 607684,
+          loot = { 17734, 17736, 17737, 17943, 15642, 14666, 14960, 14794 } },
+        { key = "rotgrip", name = "Rotgrip", short = "Rotgrip", enc = 428, npcs = { 13596 }, art = 607761,
+          loot = { 17732, 17728, 17730, 14948, 15637 } },
+        { key = "theradras", name = "Princess Theradras", short = "Theradras", enc = 429, npcs = { 12201 }, art = 607747,
+          loot = { 17780, 17715, 17707, 17714, 17711, 17713, 17710, 17766, 14922, 14904 } },
+        { key = "meshlok", name = "Meshlok the Harvester", short = "Meshlok", npcs = { 12237 }, display = 9014, rare = true,
+          loot = { 17767, 17741, 17742 } },
+    },
+    chests = {
+        [153464] = { name = "Large Solid Chest", loot = {} },
+    },
+    mobs = {
+        [11777] = "Shadowshard Rumbler", [11778] = "Shadowshard Smasher", [11779] = "Shadowshard Thunderer", [11780] = "Ambershard Rager",
+        [11781] = "Ambershard Crusher", [11782] = "Ambershard Destroyer", [11783] = "Theradrim Shardling", [11784] = "Theradrim Guardian",
+        [11785] = "Ambereye Basilisk", [11786] = "Ambereye Reaver", [11787] = "Rock Borer", [11788] = "Rock Worm", [11789] = "Deep Borer",
+        [11790] = "Putridus Satyr", [11791] = "Putridus Trickster", [11792] = "Putridus Shadowstalker", [11793] = "Celebrian Dryad",
+        [11794] = "Sister of Celebrian", [12206] = "Primordial Behemoth", [12207] = "Thessala Hydra", [12216] = "Poison Sprite",
+        [12217] = "Corruptor", [12218] = "Vile Larva", [12219] = "Barbed Lasher", [12220] = "Constrictor Vine", [12221] = "Noxious Slime",
+        [12222] = "Creeping Sludge", [12223] = "Cavern Lurker", [12224] = "Cavern Shambler", [12239] = "Spirit of Gelk",
+        [12240] = "Spirit of Kolk", [12241] = "Spirit of Magra", [12242] = "Spirit of Maraudos", [12243] = "Spirit of Veng",
+        [13141] = "Deeprot Stomper", [13142] = "Deeprot Tangler", [13196] = "Phase Lasher", [13197] = "Fel Lash",
+        [13323] = "Subterranean Diemetradon", [13456] = "Noxxion's Spawn", [13533] = "Spewed Larva", [13599] = "Stolid Snapjaw",
+        [13696] = "Noxxious Scion", [13738] = "Veng", [13739] = "Maraudos", [13743] = "Corrupt Force of Nature",
+    },
+})

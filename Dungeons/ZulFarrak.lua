@@ -1,0 +1,43 @@
+local _, ns = ...
+
+ns.AddDungeon({
+    map = 209, name = "Zul'Farrak", short = "ZF", icon = 136368, picture = 608267, banner = { 0.215, 0.635, 0.180, 0.301 }, beta = true,
+    bosses = {
+        { key = "velratha", name = "Hydromancer Velratha", short = "Velratha", enc = 593, npcs = { 7795 }, art = 607652,
+          loot = { 9234, 274651, 274652, 274653, 10661 } },
+        { key = "gahzrilla", name = "Gahz'rilla", short = "Gahz'rilla", enc = 594, npcs = { 7273 }, art = 607614,
+          loot = { 9469, 9467, 274657 } },
+        { key = "antusul", name = "Antu'sul", short = "Antu'sul", enc = 595, npcs = { 8127 }, art = 607541,
+          loot = { 9640, 9641, 9639, 9379 } },
+        { key = "theka", name = "Theka the Martyr", short = "Theka", enc = 596, npcs = { 7272 }, art = 607793,
+          loot = { 274638, 274639, 274641, 10660 } },
+        { key = "zumrah", name = "Witch Doctor Zum'rah", short = "Zum'rah", enc = 597, npcs = { 7271 }, art = 607819,
+          loot = { 18082, 18083, 274642 } },
+        { key = "nekrum", name = "Nekrum Gutchewer", short = "Nekrum", enc = 598, npcs = { 7796 }, art = 607723,
+          loot = { 274643, 274644, 274645, 9471 } },
+        { key = "sezzziz", name = "Shadowpriest Sezz'ziz", short = "Sezz'ziz", enc = 599, npcs = { 7275 }, art = 607770,
+          loot = { 9470, 9473, 9474, 9475 } },
+        { key = "executioner", name = "Sandfury Executioner", short = "Executioner", npcs = { 7274 }, display = 6440, loot = { 8444 } },
+        { key = "bly", name = "Sergeant Bly", short = "Bly", npcs = { 7604 }, display = 6433, loot = { 274646, 274647, 274648, 8548 } },
+        { key = "ukorz", name = "Chief Ukorz Sandscalp", short = "Ukorz", enc = 600, npcs = { 7267 }, art = 607564,
+          loot = { 9479, 9476, 9478, 9477, 11086, 274654, 274655 } },
+        { key = "dustwraith", name = "Dustwraith", short = "Dustwraith", npcs = { 10081 }, display = 9292, rare = true, loot = { 12471 } },
+        { key = "sandarr", name = "Sandarr Dunereaver", short = "Sandarr", npcs = { 10080 }, display = 9291, rare = true, loot = { 274659, 274660 } },
+        { key = "zerillis", name = "Zerillis", short = "Zerillis", npcs = { 10082 }, display = 9293, rare = true, loot = { 12470, 274658 } },
+    },
+    chests = {
+        [128308] = { name = "Shallow Grave", loot = {} },
+        [128403] = { name = "Shallow Grave", loot = {} },
+        [153464] = { name = "Large Solid Chest", loot = {} },
+    },
+    mobs = {
+        [5645] = "Sandfury Hideskinner", [5646] = "Sandfury Axe Thrower", [5647] = "Sandfury Firecaller", [5648] = "Sandfury Shadowcaster",
+        [5649] = "Sandfury Blood Drinker", [5650] = "Sandfury Witch Doctor", [7246] = "Sandfury Shadowhunter", [7247] = "Sandfury Soul Eater",
+        [7268] = "Sandfury Guardian", [7269] = "Scarab", [7270] = "Sandfury Zombie", [7276] = "Zul'Farrak Dead Hero",
+        [7286] = "Zul'Farrak Zombie", [7605] = "Raven", [7606] = "Oro Eyegouge", [7607] = "Weegli Blastfuse", [7608] = "Murta Grimgut",
+        [7785] = "Ward of Zum'rah", [7786] = "Skeleton of Zum'rah", [7787] = "Sandfury Slave", [7788] = "Sandfury Drudge",
+        [7789] = "Sandfury Cretin", [7797] = "Ruuzlu", [8095] = "Sul'lithuz Sandcrawler", [8120] = "Sul'lithuz Abomination",
+        [8130] = "Sul'lithuz Hatchling", [8138] = "Sul'lithuz Broodling", [8156] = "Servant of Antu'sul", [8876] = "Sandfury Acolyte",
+        [8877] = "Sandfury Zealot",
+    },
+})

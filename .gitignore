@@ -1,0 +1,6 @@
+dist/
+*.zip
+*.bak
+tools/test/assets/
+tools/test/livenow.lua
+data/

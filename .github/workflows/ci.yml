@@ -1,0 +1,35 @@
+name: CI
+
+# On every push and pull request: the Lua must parse as what the client runs, the TOC
+# must list files that exist, and the release zip must build. The full tests draw the
+# window with the game's own art, which is not in here, so they run on the author's PC.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: Checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm i -g luaparse@0.3.1
+      - name: Lua and TOC
+        run: node tools/check.js
+      - name: Build zip
+        shell: pwsh
+        run: ./package.ps1
+      - run: unzip -l dist/*.zip
