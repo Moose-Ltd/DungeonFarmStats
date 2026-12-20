@@ -2,8 +2,8 @@ name: Release
 
 # Pushing a tag like v1.0.1 checks the addon, confirms that the tag matches ## Version
 # in the TOC, builds the zip, attaches it to a GitHub release and uploads it to the
-# CurseForge project named by ## X-Curse-Project-ID, with that version's part of
-# CHANGELOG.md.
+# CurseForge project named by ## X-Curse-Project-ID, for the game version in
+# ## Interface, with that version's part of CHANGELOG.md.
 #
 # Needs the secret CF_API_KEY, a CurseForge API token. The variable CF_RELEASE_TYPE may
 # be alpha, beta or release (the default).
@@ -60,11 +60,13 @@ jobs:
         run: |
           set -euo pipefail
           if [ -z "$CF_API_KEY" ]; then echo "The secret CF_API_KEY is not set"; exit 1; fi
-          game=$(curl -sS -f --retry 3 --retry-delay 15 --retry-all-errors -H "X-Api-Token: $CF_API_KEY" https://wow.curseforge.com/api/game/versions |
-            jq -r --argjson type "$FOREVER" '[.[] | select(.gameVersionTypeID == $type)] | max_by(.name | split(".") | map(tonumber? // 0)) | "\(.id) \(.name)"')
-          case "$game" in null*) echo "CurseForge lists no version of WoW: Forever"; exit 1 ;; esac
-          echo "game version: $game"
-          echo "game=${game%% *}" >> "$GITHUB_OUTPUT"
+          # 16001 in the TOC is 1.60.1; more than one may be listed there
+          want=$(sed -n 's/^## Interface:[[:space:]]*//p' "$NAME.toc" | tr -d '\r ' | tr ',' '\n' | awk '{printf "%d.%d.%d\n", $1 / 10000, $1 / 100 % 100, $1 % 100}')
+          all=$(curl -sS -f --retry 3 --retry-delay 15 --retry-all-errors -H "X-Api-Token: $CF_API_KEY" https://wow.curseforge.com/api/game/versions)
+          ids=$(jq -c --argjson type "$FOREVER" --arg want "$want" '[.[] | select(.gameVersionTypeID == $type and (.name | IN($want | split("\n")[]))) | .id]' <<< "$all")
+          echo "game version:" $want "is CurseForge's $ids"
+          if [ "$(jq length <<< "$ids")" != "$(wc -l <<< "$want")" ]; then echo "CurseForge does not list every version in the TOC"; exit 1; fi
+          echo "game=$ids" >> "$GITHUB_OUTPUT"
 
       - name: GitHub release
         if: github.ref_type == 'tag'
@@ -83,7 +85,7 @@ jobs:
         run: |
           set -euo pipefail
           jq -n --rawfile changelog "$RUNNER_TEMP/changelog.md" --arg version "$VERSION" --arg type "$TYPE" --argjson game "$GAME" \
-            '{changelog: $changelog, changelogType: "markdown", displayName: $version, gameVersions: [$game], releaseType: $type}' > "$RUNNER_TEMP/metadata.json"
+            '{changelog: $changelog, changelogType: "markdown", displayName: $version, gameVersions: $game, releaseType: $type}' > "$RUNNER_TEMP/metadata.json"
           file=$(curl -sS -f -H "X-Api-Token: $CF_API_KEY" -F "metadata=<$RUNNER_TEMP/metadata.json" -F "file=@dist/$NAME-$VERSION.zip" \
             "https://wow.curseforge.com/api/projects/$PROJECT/upload-file" | jq -r .id)
           echo "Uploaded $VERSION to CurseForge project $PROJECT as file $file ($TYPE)" | tee -a "$GITHUB_STEP_SUMMARY"
